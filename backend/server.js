@@ -12,13 +12,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get('/api/health', (req, res) => {
+app.get(['/api/health', '/health'], (req, res) => {
   res.json({ status: 'ok', time: new Date().toISOString() });
 });
 
-app.use('/api/auth', authRoutes);
-app.use('/api/expenses', expenseRoutes);
-app.use('/api/insights', insightsRoutes);
+app.use(['/api/auth', '/auth'], authRoutes);
+app.use(['/api/expenses', '/expenses'], expenseRoutes);
+app.use(['/api/insights', '/insights'], insightsRoutes);
 
 // Generic error handler
 app.use((err, req, res, next) => {
