@@ -1,0 +1,11 @@
+{
+  "name": "expense-tracker",
+  "version": "1.0.0",
+  "description": "Smart Expense Tracker with Google Pay and Paytm integration",
+  "scripts": {
+    "vercel-build": "cd frontend && npm install && npm run build"
+  },
+  "keywords": ["expense", "tracker", "googlepay", "paytm"],
+  "author": "",
+  "license": "MIT"
+}

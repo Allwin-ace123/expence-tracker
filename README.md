@@ -101,3 +101,71 @@ destination to generate a PDF report.
 - Shared/household budgets with multiple users per account
 - Push the rule-based insights into a scheduled email digest
 - Add date-range filters and a custom month picker to the dashboard
+
+## 🚀 Deploying to Vercel
+
+This application is configured for easy deployment to Vercel:
+
+### Prerequisites
+1. A MongoDB Atlas account (free tier works great)
+2. A Vercel account (free tier available)
+
+### Steps
+
+1. **Push to GitHub** (already done!)
+   ```bash
+   git push origin main
+   ```
+
+2. **Import to Vercel**
+   - Go to https://vercel.com/new
+   - Import your GitHub repository: `Allwin-ace123/expence-tracker`
+   - Vercel will automatically detect the configuration
+
+3. **Set Environment Variables** in Vercel Dashboard:
+   - `MONGO_URI`: Your MongoDB Atlas connection string
+   - `JWT_SECRET`: A long random string for JWT signing
+   - `ANTHROPIC_API_KEY`: (Optional) For AI insights
+
+4. **Deploy**
+   - Click "Deploy"
+   - Vercel will build and deploy both frontend and backend
+   - Your app will be live at `https://your-app.vercel.app`
+
+### Environment Variables Setup
+
+In your Vercel project settings → Environment Variables, add:
+
+```
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/expense-tracker
+JWT_SECRET=your-super-long-random-secret-key-here
+ANTHROPIC_API_KEY=sk-ant-... (optional)
+```
+
+### MongoDB Atlas Setup
+
+1. Create a free cluster at https://cloud.mongodb.com
+2. Create a database user
+3. Whitelist all IPs (0.0.0.0/0) for Vercel deployment
+4. Get your connection string and add it to Vercel environment variables
+
+---
+
+## 🎨 New Features in This Version
+
+### Payment Method Tracking
+Track which payment method you used for each expense:
+- 💵 Cash
+- 🔵 **Google Pay**
+- 💙 **Paytm**
+- 💳 Card
+- 🏦 Bank Transfer
+- 📱 Other
+
+Each payment method is displayed with color-coded badges in the expense list for easy visual identification.
+
+---
+
+## 📝 License
+
+MIT License - Feel free to use this project for learning or personal use.
